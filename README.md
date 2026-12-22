@@ -14,6 +14,8 @@ Usage: `bcrimbo help`
 
 *NB: "Maximum fun" is satire, the real Crimbo fun is the friends we made along the way.* 😃
 
+![Basic tables with checkmarks for completion of items in categories, those categories including equipment and consumables.](Example.png)
+
 <!--
 # Development
 
