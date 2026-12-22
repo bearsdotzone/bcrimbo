@@ -117,6 +117,11 @@ export const crimbo2026: CrimboCollectibles = {
     [$item`Encoded tattoo`, "qrtat.gif"],
     [$item`Hellish tattoo`, "C26tat2.gif"],
   ],
-  familiar: $familiar`Tiny Plastic Santa Claus Skeleton`,
-  familiarSeed: $item`assembled tiny plastic Santa skeleton`,
+  familiar: [
+    $familiar`Flame-Broiled Soul`,
+    $familiar`Flash-Frozen Soul`,
+    $familiar`Bile-Drowned Soul`,
+    $familiar`Oblivion-Haunted Soul`,
+    $familiar`Lard-Bound Soul`,
+  ],
 };

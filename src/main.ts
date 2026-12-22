@@ -19,8 +19,6 @@ import { $item, $slot, Lifestyle, permedSkills } from "libram";
 import {
   allDisplayed,
   sanitizeString,
-  goodTableData,
-  badTableData,
   colorText,
   tableHeader,
   isSingleEquip,
@@ -159,14 +157,15 @@ export default function main(command?: string): void {
   printHtml(sanitizeString(tattooTable), false);
 
   printHtml(colorText("Familiar"), false);
-  const familiarTable = `<table border=2>
-    ${tableHeader(["Display", "Grown"])}
-    <tr>
-      <td>${thisCrimbo.familiar.name}</td>
-      ${displayAmount(thisCrimbo.familiarSeed) >= 1 ? goodTableData : badTableData}</td>
-      ${haveFamiliar(thisCrimbo.familiar) ? goodTableData : badTableData}</td>
-    </tr>
-  </table>`;
+  let familiarTable = `<table border=2>${tableHeader(["Display", "Grown"])}`;
+  thisCrimbo.familiar.forEach((x) => {
+    familiarTable += tr([
+      td(x.hatchling.name),
+      gbtd(displayAmount(x.hatchling)),
+      gbtd(haveFamiliar(x)),
+    ]);
+  });
+  familiarTable += `</table>`;
   printHtml(sanitizeString(familiarTable), false);
 
   printHtml(colorText("Equipment"), false);
@@ -218,8 +217,7 @@ export default function main(command?: string): void {
     thisCrimbo.consumables.every((i) => consumeHistory.includes(i.name)) &&
     allDisplayed(thisCrimbo.tattoo.map((x) => x[0])) &&
     allTattoos(thisCrimbo.tattoo) &&
-    displayAmount(thisCrimbo.familiarSeed) >= 1 &&
-    haveFamiliar(thisCrimbo.familiar) &&
+    thisCrimbo.familiar.every((x) => displayAmount(x.hatchling) && haveFamiliar(x)) &&
     thisCrimbo.skillBooks.every(
       (i) => permedSkills().has(i.skill) && permedSkills().get(i.skill) === Lifestyle.hardcore,
     );

@@ -90,6 +90,5 @@ export const crimbo2025: CrimboCollectibles = {
   skillBooks,
   consumables,
   tattoo: [[$item`Crymbocurrency tattoo`, "cryptotat.gif"]],
-  familiar: $familiar`Tiny Plastic Santa Claus Skeleton`,
-  familiarSeed: $item`assembled tiny plastic Santa skeleton`,
+  familiar: [$familiar`Tiny Plastic Santa Claus Skeleton`],
 };

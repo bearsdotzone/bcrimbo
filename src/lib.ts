@@ -31,10 +31,12 @@ export function tr(x: string[]): string {
 export const goodTableData = `<td color="green">☑️`;
 export const badTableData = `<td color="purple">❌`;
 
+// a <td>${contents}</td> string
 export function td(contents: string, attributes?: string[]) {
   return `<${["td"].concat(attributes ?? []).join(" ")}>${contents}</td>`;
 }
 
+// a <td> string, with a ☑️ if the argument is truthy or an ❌ otherwise
 export function gbtd(x: boolean | number): string {
   if (x) return td("☑️", [`color="green"`]);
   return td("❌", [`color="purple"`]);
@@ -47,8 +49,7 @@ export type CrimboCollectibles = {
   skillBooks: Item[];
   consumables: Item[];
   tattoo: [Item, string][];
-  familiar: Familiar;
-  familiarSeed: Item;
+  familiar: Familiar[];
 };
 
 export function isSingleEquip(x: Item) {
