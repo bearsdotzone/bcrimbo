@@ -1,6 +1,6 @@
-# bcrimbo - Bears' Crimbo 2025 Report Generator
+# bcrimbo - Bears' Crimbo Report Generator
 
-A tool for checking whether you've had the maximum amount of fun this Crimbo 2025.\
+A tool for checking whether you've had the maximum amount of fun this Crimbo 2025 or 2026.\
 Maximum fun is defined as:
 
 - Having at least one of every item in your display case
